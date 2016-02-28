@@ -1,9 +1,9 @@
 
 ##Clone git repository
-git clone https://github.com/vincentpaul12/SkyLab.git
+* git clone https://github.com/vincentpaul12/SkyLab.git
 
 ## Install Apache Web Server
-sudo apt-get install apache2 
+* sudo apt-get install apache2 
 ***
 
 
@@ -22,19 +22,19 @@ sudo apt-get install apache2
 * exit 
 
 ##Install Django within a Virtual Environment
-sudo pip install virtualenv
+* sudo pip install virtualenv
 
 ###Go to base directory
-cd SkyLab
+* cd SkyLab
 
 ###Create virtual environment
-virtualenv <myprojectenv>
+* virtualenv <myprojectenv>
 
 ###Start virtual environment
-source <myprojectenv>/bin/activate
+* source <myprojectenv>/bin/activate
 
 ###Install django via pip
-pip install django mysqlclient
+* pip install django mysqlclient
 
 ###Edit SkyLab/myproject/settings.py
 
