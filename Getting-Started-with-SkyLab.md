@@ -68,10 +68,13 @@
 * python manage.py makemigrations
 * python manage.py migrate
 
+###Install Django-registration (not yet implemented)
+pip install django-registration
 
 ##Test SkyLab
 * python manage.py runserver <ip:port>
 * by default server is hosted at 127.0.0.1:8000
+
 
 Sources:
 https://www.digitalocean.com/community/tutorials/how-to-use-mysql-or-mariadb-with-your-django-application-on-ubuntu-14-04
