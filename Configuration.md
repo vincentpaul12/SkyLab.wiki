@@ -1,4 +1,3 @@
-# Getting Started with SkyLab
 
 ##Clone git repository
 git clone https://github.com/vincentpaul12/SkyLab.git
