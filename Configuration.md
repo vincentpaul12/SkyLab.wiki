@@ -1,38 +1,38 @@
-Configuring SkyLab
+#Configuring SkyLab
 
-Install Apache Web Server
-sudo apt-get install apache2
+##Install Apache Web Server
+sudo apt-get install apache2***
 
-Install MariaDB
-sudo apt-get update 
-sudo apt-get install pip
-sudo apt-get install python-pip python-dev mariadb-server libmariadbclient-dev libssl-dev
-sudo mysql_secure_installation
+##Install MariaDB***
+sudo apt-get update ***
+sudo apt-get install pip***
+sudo apt-get install python-pip python-dev mariadb-server libmariadbclient-dev libssl-dev***
+sudo mysql_secure_installation***
 
-Create database user
-mysql -u<username> root -p<password>
-CREATE DATABASE skylab CHARACTER SET UTF8;
-CREATE USER <myprojectuser>@localhost IDENTIFIED BY '<myprojectuserpassword>';
-GRANT ALL PRIVILEGES ON skylab.* TO <myprojectuser>@localhost;
-FLUSH PRIVILEGES;
-exit
+###Create database user***
+mysql -u<username> root -p<password>***
+CREATE DATABASE skylab CHARACTER SET UTF8;***
+CREATE USER <myprojectuser>@localhost IDENTIFIED BY '<myprojectuserpassword>';***
+GRANT ALL PRIVILEGES ON skylab.* TO <myprojectuser>@localhost;***
+FLUSH PRIVILEGES;***
+exit***
 
-Install Django within a Virtual Environment
+##Install Django within a Virtual Environment
 	sudo pip install virtualenv
 	
-	Go to base directory
+	###Go to base directory
 	cd SkyLab
 
-	Create virtual environment
+	###Create virtual environment
 	virtualenv <myprojectenv>
 
-	Start virtual environment
+	###Start virtual environment
 	source <myprojectenv>/bin/activate
 
-	Install django via pip
+	###Install django via pip
 	pip install django mysqlclient
 
-	Edit SkyLab/myproject/settings.py
+	###Edit SkyLab/myproject/settings.py
 
 		Change
 		DATABASES = {
@@ -59,12 +59,12 @@ Install Django within a Virtual Environment
 		    }
 		}
 
-	Migrate the Database
+	###Migrate the Database
 	cd SkyLab
 	python manage.py makemigrations
 	python manage.py migrate
 
 
-	Test SkyLab
+	###Test SkyLab
 	python manage.py runserver <ip:port>
 	by default server is hosted at 127.0.0.1:8000
