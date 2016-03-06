@@ -27,49 +27,23 @@
 ###Go to base directory
 * cd SkyLab
 
-###Create virtual environment
-* virtualenv <myprojectenv>
 
 ###Start virtual environment
-* source <myprojectenv>/bin/activate
+* source virtenv/bin/activate
 
 ###Install django via pip
 * pip install django mysqlclient
 
-###Edit SkyLab/myproject/settings.py
+###Install Django-registration 
+pip install django-registration
 
-	Change
-	DATABASES = {
-	    'default': {
-	        'ENGINE': 'django.db.backends.mysql',
-	        'NAME': 'skylab',
-	        'USER': 'root',
-	        'PASSWORD': 'pass',
-	        'HOST': 'localhost',
-	        'PORT': '',
-	    }
-	}
-
-	to
-
-	DATABASES = {
-	    'default': {
-	        'ENGINE': 'django.db.backends.mysql',
-	        'NAME': 'skylab',
-	        'USER': '<myprojectuser>',
-	        'PASSWORD': '<password>',
-	        'HOST': 'localhost',
-	        'PORT': '',
-	    }
-	}
+###Install Django-registration
+pip install django-crispy-forms
 
 ###Migrate the Database
 * cd SkyLab
 * python manage.py makemigrations
 * python manage.py migrate
-
-###Install Django-registration (not yet implemented)
-pip install django-registration
 
 ##Test SkyLab
 * python manage.py runserver <ip:port>
