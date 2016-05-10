@@ -8,6 +8,9 @@
 ## Install mod_wsgi to apache
 http://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.html
 
+## Install RabbitMQ
+https://www.rabbitmq.com/install-debian.html
+
 ***
 ## Install MariaDB (Not yet required)
 * sudo apt-get update 
@@ -41,8 +44,8 @@ http://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.ht
 * virtualenv virtenv
 * source virtenv/bin/activate
 
-###Install django, django-registration, django-crispy-forms via pip 
-* pip install django django-registration django-crispy-forms
+###Install django and other dependencies via pip 
+* pip install django django-registration django-crispy-forms pika
 * pip install mysqlclient (not yet required)
 
 ###Migrate the Database
