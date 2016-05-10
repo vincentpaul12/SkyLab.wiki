@@ -4,6 +4,7 @@
 
 ## Install Apache Web Server
 * sudo apt-get install apache2 
+
 ## Install mod_wsgi to apache
 http://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.html
 
@@ -40,18 +41,12 @@ http://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.ht
 * virtualenv virtenv
 * source virtenv/bin/activate
 
-###Install django via pip 
-* pip install django 
+###Install django, django-registration, django-crispy-forms via pip 
+* pip install django django-registration django-crispy-forms
 * pip install mysqlclient (not yet required)
 
-###Install Django-registration 
-pip install django-registration
-
-###Install Django-registration
-pip install django-crispy-forms
-
 ###Migrate the Database
-* cd SkyLab
+* cd SkyLab/mysite
 * python manage.py makemigrations
 * python manage.py migrate
 
