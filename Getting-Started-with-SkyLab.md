@@ -29,7 +29,7 @@ https://www.rabbitmq.com/install-debian.html
 ***
 
 ##Install prerequisites
-* sudo apt-get install python-pip python-dev libssl-dev 
+* sudo apt-get install python-pip python-dev libssl-dev lib-ffidev
 
 
 
@@ -45,7 +45,7 @@ https://www.rabbitmq.com/install-debian.html
 * source virtenv/bin/activate
 
 ###Install django and other dependencies via pip 
-* pip install django django-registration django-crispy-forms pika
+* pip install django django-registration django-crispy-forms pika requests[security]
 * pip install mysqlclient (not yet required)
 
 ###Migrate the Database
