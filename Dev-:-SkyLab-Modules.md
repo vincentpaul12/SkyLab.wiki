@@ -13,11 +13,12 @@
 
 *Contains Formviews for using tool executables*
 
-*convention in class name: `<executable_name>_form`*
+*Class name convention: `<executable_name>_form`*
 
 
 + `executables.py`
 
 *Contains classes extending abstract class `P2CToolsGeneric`*
-*convention in class name: '`<executable_name>_executable`*
+
+*Class name convention: '`<executable_name>_executable`*
 
