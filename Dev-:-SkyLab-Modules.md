@@ -11,7 +11,8 @@
 ###Files
 + `forms.py`
 
-*Contains formviews for using tool executables*
+*Contains Formviews for using tool executables*
+
 *convention in class name: `<executable_name>_form`*
 
 
