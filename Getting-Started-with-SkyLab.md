@@ -57,6 +57,30 @@ https://www.rabbitmq.com/install-debian.html
 * python manage.py runserver (ip:port)
 * by default server is hosted at 127.0.0.1:8000
 
+###Register an account
+*go to (ip:port)/skylab/auth/register
+*email confirmation link is printed at the terminal where you run the django server
+*go to the link 
+*account now confirmed
+*login at (ip:port)/skylab/auth/login
+
+###Create MPI Cluster
+*go to (ip:port)/skylab/create-mpi-cluster
+*input desired cluster name and cluster size
+*click create
+*you can now use this cluster with p2c-tools
+
+###Use Gamess
+*go to (ip:port)/skylab/use-gamess
+*upload input file
+*click execute
+*you will be then redirected to the page containing the status of the activity
+*as of current implementation, you will be needing to refresh the page manually to see changes in the status
+
+*file links would be invalid if project is not served using Apache (to follow)
+*see conf folder for a sample of how apache config file should look like
+
+
 
 Sources:
 https://www.digitalocean.com/community/tutorials/how-to-use-mysql-or-mariadb-with-your-django-application-on-ubuntu-14-04
