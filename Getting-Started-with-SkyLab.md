@@ -6,7 +6,8 @@
 * sudo apt-get install apache2 
 
 ## Install mod_wsgi to apache
-http://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.html
+* http://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.html
+* Failing to configure apache with SkyLab will result to file serving error 
 
 ## Install RabbitMQ
 https://www.rabbitmq.com/install-debian.html
