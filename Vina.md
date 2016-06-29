@@ -8,4 +8,4 @@
             
 
 ## Vina_split
-* in progress
+* Zips all produced files
