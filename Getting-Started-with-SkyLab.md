@@ -46,7 +46,7 @@ https://www.rabbitmq.com/install-debian.html
 * source virtenv/bin/activate
 
 ###Install django and other dependencies via pip 
-* pip install django django-registration django-crispy-forms pika requests[security]
+* pip install django django-crispy-forms pika requests[security] django-allauth
 * pip install mysqlclient (not yet required)
 
 ###Migrate the Database
