@@ -30,9 +30,11 @@ https://www.rabbitmq.com/install-debian.html
 ***
 
 ##Install prerequisites
+* sudo apt-get update
 * sudo apt-get install python-pip python-dev libssl-dev lib-ffidev
-
-
+* sudo apt-get install libapache2-mod-xsendfile
+* sudo a2enmod xsendfile
+* [Reference: Guide to install xsendfile](http://serverfault.com/questions/113760/whats-the-cleanest-way-to-get-mod-xsendfile-installed-on-debian-lenny)
 
 ##Install Django within a Virtual Environment
 * sudo pip install virtualenv
@@ -46,7 +48,7 @@ https://www.rabbitmq.com/install-debian.html
 * source virtenv/bin/activate
 
 ###Install django and other dependencies via pip 
-* pip install django django-crispy-forms pika requests[security] django-allauth
+* pip install django django-crispy-forms pika requests[security] django-allauth django-sendfile
 * pip install mysqlclient (not yet required)
 
 ###Migrate the Database
