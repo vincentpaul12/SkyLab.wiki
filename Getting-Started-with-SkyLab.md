@@ -44,7 +44,7 @@
 * source virtenv/bin/activate
 
 ###Install django and other dependencies via pip 
-* pip install django django-crispy-forms django-allauth django-sendfile djangoajax
+* pip install django django-crispy-forms django-allauth django-sendfile djangoajax django-multiupload
 * pip install mysqlclient (not yet required)
 
 ###Migrate the Database
