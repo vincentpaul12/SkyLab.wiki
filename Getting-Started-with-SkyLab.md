@@ -9,9 +9,6 @@
 * http://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.html
 * Failing to configure apache with SkyLab will result to file serving error 
 
-## Install RabbitMQ
-https://www.rabbitmq.com/install-debian.html
-
 ***
 ## Install MariaDB (Not yet required)
 * sudo apt-get update 
@@ -31,7 +28,7 @@ https://www.rabbitmq.com/install-debian.html
 
 ##Install prerequisites
 * sudo apt-get update
-* sudo apt-get install python-pip python-dev libssl-dev lib-ffidev
+* sudo apt-get install python-pip python-dev libssl-dev libffi-dev
 * sudo apt-get install libapache2-mod-xsendfile
 * sudo a2enmod xsendfile
 * [Reference: Guide to install xsendfile](http://serverfault.com/questions/113760/whats-the-cleanest-way-to-get-mod-xsendfile-installed-on-debian-lenny)
