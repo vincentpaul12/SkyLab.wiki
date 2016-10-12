@@ -3,7 +3,7 @@
 * git clone https://github.com/vincentpaul12/SkyLab.git
 
 ## Install Apache Web Server
-* sudo apt-get install apache2 
+* sudo apt-get install apache2 apache2-dev
 
 ## Install mod_wsgi to apache
 * http://modwsgi.readthedocs.io/en/develop/user-guides/quick-installation-guide.html
