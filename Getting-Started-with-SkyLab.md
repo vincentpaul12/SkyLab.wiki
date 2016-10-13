@@ -48,17 +48,17 @@ or
 
 ###Migrate the Database
 * `cd SkyLab/mysite`
-* `./manage.py makemigrations`
-* `./manage.py migrate`
+* `python manage.py makemigrations`
+* `python manage.py migrate`
 
 ### Create admin user (required if DBMS used is mysql)
 
 You will have to select a username, provide an email address, and choose and confirm a password.
 
-* `./manage.py createsuperuser` 
+* `python manage.py createsuperuser` 
 
 ### Collect referenced static files to SkyLab/mysite/static
-* `./manage.py collectstatic `
+* `python manage.py collectstatic `
 
 ## Install mod_wsgi and mod_xsendfile to apache
 
