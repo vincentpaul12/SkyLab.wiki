@@ -61,7 +61,7 @@ You will have to select a username, provide an email address, and choose and con
 
 ## Setup django-allauth
 
-### Create google credendentials for web app
+### Create google credentials for web app
 * Go to [https://console.developers.google.com](https://console.developers.google.com)
 * Click Credentials > Create Credentials > OAuth Client ID
 * Select Web Application and fill in the name of your app
