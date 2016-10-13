@@ -49,8 +49,18 @@
 
 ###Migrate the Database
 * cd SkyLab/mysite
-* python manage.py makemigrations
-* python manage.py migrate
+* ./manage.py makemigrations
+* ./manage.py migrate
+
+### Create admin user (required if DBMS used is mysql)
+
+You will have to select a username, provide an email address, and choose and confirm a password.
+
+* ./manage.py createsuperuser 
+
+### Collect referenced static files to SkyLab/mysite/static
+*./manage.py collectstatic 
+
 
 ##Test SkyLab
 * python manage.py runserver (ip:port)
