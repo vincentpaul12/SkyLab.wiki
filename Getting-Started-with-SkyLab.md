@@ -1,7 +1,7 @@
 #Tested to run on: Ubuntu 14.04, Python 2.7
 
-### Update apt-cache
-* `sudo apt-get update `
+### Update 
+* `sudo apt-get update && sudo apt-get upgrade -y`
 
 ##Download Skylab
 * `git clone https://github.com/vincentpaul12/SkyLab.git`
