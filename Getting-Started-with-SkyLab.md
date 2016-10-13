@@ -50,7 +50,7 @@ or
 * `python manage.py makemigrations`
 * `python manage.py migrate`
 
-### Create admin user (required if DBMS used is mysql)
+### Create admin user
 
 You will have to select a username, provide an email address, and choose and confirm a password.
 
@@ -59,15 +59,63 @@ You will have to select a username, provide an email address, and choose and con
 ### Collect referenced static files to SkyLab/mysite/static
 * `python manage.py collectstatic `
 
+## Setup django-allauth
+
+### Create google credendentials for web app
+* Go to [https://console.developers.google.com](https://console.developers.google.com)
+* Click Credentials > Create Credentials > OAuth Client ID
+* Select Web Application and fill in the name of your app
+* Add login redirect URIs: http://127.0.0.1:8000/skylab/accounts/google/login/callback/
+
+(Note: Public IP is not allowed as host. Workaround: http://192.168.2.1.xip.io for 192.168.2.1 host.)
+
+* Click create , take note of client id and secret key
+
+
+### Attach created credentials to django app
+* Login created admin account at <domain>/admin
+* Click Social Applications > Add Social Applications
+* Provider: Google, Client id: <your client id>, Secret key: <your secret key>, Sites: www.example.com
+* Save
+
+[django-allauth google provider documentation](http://django-allauth.readthedocs.io/en/latest/providers.html#google)
+
 ## Install Apache Web Server
 * `sudo apt-get install apache2 apache2-dev`
 
-## Install mod_wsgi and mod_xsendfile to apache
+## Install mod_wsgi ,mod_xsendfile and mod_rewrite to apache
 
 Failing to configure apache with SkyLab will result to file serving error
 
 * `sudo apt-get install libapache2-mod-xsendfile libapache2-mod-wsgi`
-* `sudo a2enmod xsendfile`
+* ``sudo a2enmod rewrite
+
+## Configure virtualhosts for skylab and local jsmol server
+
+### setup .conf files for SkyLab server and JSmol server
+refer to [SkyLab sample conf](https://github.com/vincentpaul12/SkyLab/blob/master/mysite/conf/skylab.localhost.conf)
+
+
+refer to [JSmol sample conf](https://github.com/vincentpaul12/SkyLab/blob/master/mysite/conf/jsmol.localhost.conf)
+* `cd /var/www`
+* `sudo mkdir -p jsmol.webserver/html` (create DocumentRoot in virtual hosts file)
+
+Download jsmol
+
+* `sudo mv jsmol /var/www/jsmol.webserver/html`
+
+
+* `sudo a2ensite <skylab_conf_file>.conf`
+*  `sudo a2ensite <jsmol_conf_file>.conf`
+* `sudo service apache2 restart`
+
+### Fix log config
+Edit with current absolute path [SkyLab log config](https://github.com/vincentpaul12/SkyLab/blob/master/mysite/skylab/logs/skylab_log_config.json)
+
+### Fix permissions before running Django
+* `cd <dir containing SkyLab>`
+* `sudo chmod -R 755 SkyLab/ `
+* `sudo chown -R www-data:www-data  SkyLab/`
 * `sudo service apache2 restart`
 
 [Guide to install mod_wsgi with Django](https://www.digitalocean.com/community/tutorials/how-to-serve-django-applications-with-apache-and-mod_wsgi-on-ubuntu-14-04)
