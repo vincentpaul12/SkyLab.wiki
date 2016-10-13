@@ -12,8 +12,7 @@ or
 * `sudo apt-get install unzip (if not unzip is not present)`
 * `unzip master.zip`
 
-## Install Apache Web Server
-* `sudo apt-get install apache2 apache2-dev`
+
 
 ##Install prerequisites
 * `sudo apt-get install python-pip python-dev libssl-dev libffi-dev`
@@ -59,6 +58,9 @@ You will have to select a username, provide an email address, and choose and con
 
 ### Collect referenced static files to SkyLab/mysite/static
 * `python manage.py collectstatic `
+
+## Install Apache Web Server
+* `sudo apt-get install apache2 apache2-dev`
 
 ## Install mod_wsgi and mod_xsendfile to apache
 
