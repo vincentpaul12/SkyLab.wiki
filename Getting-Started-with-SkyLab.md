@@ -28,7 +28,7 @@ or
 * `cd Python-2.7.12`
 * `./configure --enable-unicode=ucs4`
 * `make`
-* `sudo make install`
+* `sudo make altinstall`
 
 
 
