@@ -20,7 +20,7 @@ or
 ##Install Django within a Virtual Environment
 
 ###Get latest Python 2.7 version
-tecadmin.net/install-python-2-7-on-ubuntu-and-linuxmint/
+[How to Install Python 2.7.12 on Ubuntu & LinuxMint ](http://tecadmin.net/install-python-2-7-on-ubuntu-and-linuxmint/)
 
 
 ###Setup a virtual environment
