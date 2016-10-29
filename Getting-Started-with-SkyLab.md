@@ -1,5 +1,9 @@
 #Tested to run on: Ubuntu 14.04, Python 2.7.6+
 
+### If you are serving from p2c instance
+* `sudo nano /etc/apt/sources.list`
+Replace url in.archive.ubuntu.com and security.ubuntu.com with old-releases.ubuntu.com
+
 ### Update 
 * `sudo apt-get update && sudo apt-get upgrade -y`
 
