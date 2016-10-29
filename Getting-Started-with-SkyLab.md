@@ -1,4 +1,4 @@
-#Tested to run on: Ubuntu 14.04, Python 2.7
+#Tested to run on: Ubuntu 14.04, Python 2.7.6+
 
 ### Update 
 * `sudo apt-get update && sudo apt-get upgrade -y`
