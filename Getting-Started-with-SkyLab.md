@@ -19,11 +19,14 @@ or
 
 ##Install Django within a Virtual Environment
 
+###Get latest Python 2.7 version
+tecadmin.net/install-python-2-7-on-ubuntu-and-linuxmint/
+
 
 ###Setup a virtual environment
 * `sudo pip install virtualenv`
 * `cd SkyLab`
-* `virtualenv virtenv`
+* `virtualenv virtenv` or if you followed, latest Python build instructions above, `virtualenv --python=/usr/local/bin/python2.7 virtenv`  
 * `source virtenv/bin/activate`
 
 ###Install django and other dependencies via pip 
