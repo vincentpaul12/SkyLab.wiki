@@ -9,10 +9,6 @@ Replace url in.archive.ubuntu.com and security.ubuntu.com with old-releases.ubun
 * `sudo apt-get update && sudo apt-get upgrade -y`
 
 ##Download Skylab
-* `git clone https://github.com/vincentpaul12/SkyLab.git`
-
-or
-
 * `wget https://github.com/vincentpaul12/SkyLab/archive/master.zip`
 * `sudo apt-get install unzip (if not unzip is not present)`
 * `unzip master.zip`
