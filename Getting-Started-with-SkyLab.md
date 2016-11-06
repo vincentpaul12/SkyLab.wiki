@@ -120,7 +120,7 @@ Download jsmol
 
 * `sudo mv jsmol /var/www/jsmol.webserver/html`
 
-
+Enable websites
 * `sudo a2ensite <skylab_conf_file>.conf`
 *  `sudo a2ensite <jsmol_conf_file>.conf`
 * `sudo service apache2 restart`
