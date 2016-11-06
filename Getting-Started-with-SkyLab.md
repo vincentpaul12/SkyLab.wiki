@@ -43,7 +43,7 @@ Source: [How to Install Python 2.7.12 on Ubuntu & LinuxMint ](http://tecadmin.ne
 * `source virtenv/bin/activate`
 
 ###Install django and other dependencies via pip 
-* `pip install django django-crispy-forms django-allauth django-sendfile djangoajax django-multiupload spur`
+* `pip install django django-crispy-forms django-allauth django-sendfile djangoajax django-multiupload spur urllib3`
 * `pip install mysqlclient` (not yet required)
 
 ***
