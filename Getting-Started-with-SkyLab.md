@@ -1,18 +1,21 @@
 #Tested to run on: Ubuntu 14.04, Python 2.7.6+
 
-### If you are serving from p2c instance
-* `sudo nano /etc/apt/sources.list`
+## If you are using vcluster account on P2C
+* Start instance with snapshot (skylab-14.04.working-7/11)
+* Attach floating ip
+* Configure SkyLab/mysite/mysite/settings.py
+`ALLOWED_HOSTS = ['<floating_ip>.xip.io']`
+* `sudo service apache2 restart`
+* You can now connect to SkyLab via <floating_ip>.xip.io
 
-Replace url in.archive.ubuntu.com and security.ubuntu.com with old-releases.ubuntu.com
+## Else: hosting on a computer inside the UPLB network
 
 ### Update 
 * `sudo apt-get update && sudo apt-get upgrade -y`
 
 ##Download Skylab
-* `wget https://github.com/vincentpaul12/SkyLab/archive/master.zip`
-* `sudo apt-get install unzip (if not unzip is not present)`
-* `unzip master.zip`
-
+* `sudo apt-get install git`
+* 'git clone https://github.com/vincentpaul12/SkyLab.git'
 
 
 ##Install prerequisites
@@ -43,23 +46,8 @@ Source: [How to Install Python 2.7.12 on Ubuntu & LinuxMint ](http://tecadmin.ne
 * `source virtenv/bin/activate`
 
 ###Install django and other dependencies via pip 
-* `pip install django django-crispy-forms django-allauth django-sendfile djangoajax django-multiupload spur urllib3`
-* `pip install mysqlclient` (not yet required)
+* `pip install django django-crispy-forms django-allauth django-sendfile djangoajax django-multiupload spur requests[security]`
 
-***
-## Install MariaDB (Not yet required)
-* `sudo apt-get install  mariadb-server libmariadbclient-dev `
-* `sudo mysql_secure_installation `
-
-### Create database user (Not yet required)
-* `mysql -u<username> root -p<password> `
-* `CREATE DATABASE skylab CHARACTER SET UTF8; `
-* `CREATE USER <myprojectuser>@localhost IDENTIFIED BY '<myprojectuserpassword>'; `
-* `GRANT ALL PRIVILEGES ON skylab.* TO <myprojectuser>@localhost; `
-* `FLUSH PRIVILEGES; `
-* `exit `
-
-***
 
 ###Migrate the Database
 * `cd SkyLab/mysite`
@@ -84,9 +72,9 @@ You will have to select a username, provide an email address, and choose and con
 * Go to [https://console.developers.google.com](https://console.developers.google.com)
 * Click Credentials > Create Credentials > OAuth Client ID
 * Select Web Application and fill in the name of your app
-* Add login redirect URIs: http://127.0.0.1:8000/skylab/accounts/google/login/callback/
+* Add login redirect URIs: http://10.x.x.x.xip.io/skylab/accounts/google/login/callback/
 
-(Note: Public IP is not allowed as host. Workaround: http://192.168.2.1.xip.io for 192.168.2.1 host.)
+(Note: Public IP is not allowed as host. Workaround: 10.x.x.x.xip.io for 10.x.x.x host.)
 
 * Click create , take note of client id and secret key
 
@@ -113,23 +101,19 @@ Failing to configure apache with SkyLab will result to file serving error
 
 ### setup .conf files for SkyLab server and JSmol server
 refer to [SkyLab sample conf](https://github.com/vincentpaul12/SkyLab/blob/master/mysite/conf/skylab.localhost.conf)
+* see conf folder for a sample of how apache config file should look like
 
+Download jsmol (This step assumes the default conf for serving files from localhost)
+* Extract jsmol.zip (`unzip jsmol.zip`)
+* `sudo mv jsmol /var/www/html/
 
-refer to [JSmol sample conf](https://github.com/vincentpaul12/SkyLab/blob/master/mysite/conf/jsmol.localhost.conf)
-* `cd /var/www`
-* `sudo mkdir -p jsmol.webserver/html` (create DocumentRoot in virtual hosts file)
-
-Download jsmol
-
-* `sudo mv jsmol /var/www/jsmol.webserver/html`
-
-Enable websites
+Enable website
 * `sudo a2ensite <skylab_conf_file>.conf`
-*  `sudo a2ensite <jsmol_conf_file>.conf`
 * `sudo service apache2 restart`
 
 ### Fix log config
 Edit with current absolute path [SkyLab log config](https://github.com/vincentpaul12/SkyLab/blob/master/mysite/skylab/logs/skylab_log_config.json)
+* Change paths with appropriate absolute paths `<parent_dir>/Skylab/mysite/skylab/logs/<filename.log>`
 
 ### Fix permissions before running Django
 * `cd <dir containing SkyLab>`
@@ -141,11 +125,29 @@ Edit with current absolute path [SkyLab log config](https://github.com/vincentpa
 
 [Reference: Guide to install xsendfile](http://serverfault.com/questions/113760/whats-the-cleanest-way-to-get-mod-xsendfile-installed-on-debian-lenny)
 
-* file links would be invalid if project is not served using Apache (to follow)
-* see conf folder for a sample of how apache config file should look like
+
+
 
 
 
 Sources:
 https://www.digitalocean.com/community/tutorials/how-to-use-mysql-or-mariadb-with-your-django-application-on-ubuntu-14-04
+***
+
+
+* `pip install mysqlclient` (not yet required)
+
+***
+## Install MariaDB (Not yet required)
+* `sudo apt-get install  mariadb-server libmariadbclient-dev `
+* `sudo mysql_secure_installation `
+
+### Create database user (Not yet required)
+* `mysql -u<username> root -p<password> `
+* `CREATE DATABASE skylab CHARACTER SET UTF8; `
+* `CREATE USER <myprojectuser>@localhost IDENTIFIED BY '<myprojectuserpassword>'; `
+* `GRANT ALL PRIVILEGES ON skylab.* TO <myprojectuser>@localhost; `
+* `FLUSH PRIVILEGES; `
+* `exit `
+
 ***
