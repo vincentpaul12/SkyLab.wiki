@@ -75,6 +75,9 @@ You will have to select a username, provide an email address, and choose and con
 ### Collect referenced static files to SkyLab/mysite/static
 * `python manage.py collectstatic `
 
+### Edit settings.py (mysite/mysite/settings.py)
+* Added .xip.io address to ALLOWED_HOSTS `ALLOWED_HOSTS=['10.0.xxx.xxx.xip.io']`
+
 ## Setup django-allauth
 
 ### Create google credentials for web app
