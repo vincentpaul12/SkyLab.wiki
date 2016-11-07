@@ -3,6 +3,12 @@
 ## If you are using vcluster account on P2C
 * Start instance with snapshot (skylab-14.04.working-7/11)
 * Attach floating ip
+* `ssh -oUserKnownHostsFile=/dev/null skylab@<floating_ip>`
+* Take note of eth0 ip address in `ifconfig`
+* `sudo nano /etc/apache2/sites-available/skylab.localhost.conf`
+* Change ip to current eth0 ip (<VirtualHost 192.168.0.x:80>)
+
+
 * Configure SkyLab/mysite/mysite/settings.py
 `ALLOWED_HOSTS = ['<floating_ip>.xip.io']`
 * `sudo service apache2 restart`
