@@ -21,7 +21,7 @@
 
 ##Download Skylab
 * `sudo apt-get install git`
-* 'git clone https://github.com/vincentpaul12/SkyLab.git'
+* `git clone https://github.com/vincentpaul12/SkyLab.git`
 
 
 ##Install prerequisites
