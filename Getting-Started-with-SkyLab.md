@@ -1,7 +1,7 @@
 #Tested to run on: Ubuntu 14.04, Python 2.7.6+
 
 ## If you are using vcluster account on P2C
-* Start instance with snapshot (skylab-14.04.working-7/11)
+* Start instance with snapshot (skylab-14.04.working-7/11) (not latest, to update soon)
 * Attach floating ip
 * `ssh -oUserKnownHostsFile=/dev/null skylab@<floating_ip>`
 * Take note of eth0 ip address in `ifconfig`
