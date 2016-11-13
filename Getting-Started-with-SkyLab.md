@@ -24,6 +24,9 @@
 * `git clone https://github.com/vincentpaul12/SkyLab.git`
 
 
+
+
+
 ##Install prerequisites
 * `sudo apt-get install python-pip python-dev libssl-dev libffi-dev`
 
@@ -51,9 +54,25 @@ Source: [How to Install Python 2.7.12 on Ubuntu & LinuxMint ](http://tecadmin.ne
 * `virtualenv virtenv` or if you followed, latest Python build instructions above, `virtualenv --python=/usr/local/bin/python2.7 virtenv`  
 * `source virtenv/bin/activate`
 
-###Install django and other dependencies via pip 
-* `pip install django django-crispy-forms django-allauth django-sendfile djangoajax django-multiupload spur requests[security]`
 
+* `pip install mysqlclient`
+
+## Install MariaDB 
+* `sudo apt-get install  mariadb-server libmariadbclient-dev `
+* `sudo mysql_secure_installation `
+
+### Create database user ()
+* `mysql -u<username> root -p<password> `
+* `CREATE DATABASE skylab CHARACTER SET UTF8; `
+* `CREATE USER <myprojectuser>@localhost IDENTIFIED BY '<myprojectuserpassword>'; `
+* `GRANT ALL PRIVILEGES ON skylab.* TO <myprojectuser>@localhost; `
+* `FLUSH PRIVILEGES; `
+* `exit `
+
+Source: [How to use MySQL with Django in Ubuntu 14.04](https://www.digitalocean.com/community/tutorials/how-to-use-mysql-or-mariadb-with-your-django-application-on-ubuntu-14-04)
+
+###Install Django and other dependencies via pip 
+* `pip install django django-crispy-forms django-allauth django-sendfile djangoajax django-multiupload spur requests[security]`
 
 ###Migrate the Database
 * `cd SkyLab/mysite`
@@ -136,24 +155,7 @@ Edit with current absolute path [SkyLab log config](https://github.com/vincentpa
 
 
 
-Sources:
-https://www.digitalocean.com/community/tutorials/how-to-use-mysql-or-mariadb-with-your-django-application-on-ubuntu-14-04
-***
 
 
-* `pip install mysqlclient` (not yet required)
 
-***
-## Install MariaDB (Not yet required)
-* `sudo apt-get install  mariadb-server libmariadbclient-dev `
-* `sudo mysql_secure_installation `
 
-### Create database user (Not yet required)
-* `mysql -u<username> root -p<password> `
-* `CREATE DATABASE skylab CHARACTER SET UTF8; `
-* `CREATE USER <myprojectuser>@localhost IDENTIFIED BY '<myprojectuserpassword>'; `
-* `GRANT ALL PRIVILEGES ON skylab.* TO <myprojectuser>@localhost; `
-* `FLUSH PRIVILEGES; `
-* `exit `
-
-***
