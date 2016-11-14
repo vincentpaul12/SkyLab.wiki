@@ -27,6 +27,21 @@
 ##Install prerequisites
 * `sudo apt-get install python-pip python-dev libssl-dev libffi-dev`
 
+## Install MariaDB 
+* `sudo apt-get install mariadb-server libmariadbclient-dev`
+* `sudo mysql_secure_installation `
+
+
+### Create database user ()
+* `mysql -u<root_username> -p<root_password> `
+* `CREATE DATABASE skylab CHARACTER SET UTF8; `
+* `CREATE USER <myprojectuser>@localhost IDENTIFIED BY '<myprojectuserpassword>'; `
+* `GRANT ALL PRIVILEGES ON skylab.* TO <myprojectuser>@localhost; `
+* `FLUSH PRIVILEGES; `
+* `exit `
+
+Source: [How to use MySQL with Django in Ubuntu 14.04](https://www.digitalocean.com/community/tutorials/how-to-use-mysql-or-mariadb-with-your-django-application-on-ubuntu-14-04)
+
 ##Install Django within a Virtual Environment
 
 ###Get Python 2.7.12 version *optional
@@ -52,23 +67,12 @@ Source: [How to Install Python 2.7.12 on Ubuntu & LinuxMint ](http://tecadmin.ne
 * `source virtenv/bin/activate`
 
 
-## Install MariaDB 
-* `sudo apt-get install  mariadb-server libmariadbclient-dev`
-* `sudo mysql_secure_installation `
-* `pip install mysqlclient`
 
-### Create database user ()
-* `mysql -u<root_username> -p<root_password> `
-* `CREATE DATABASE skylab CHARACTER SET UTF8; `
-* `CREATE USER <myprojectuser>@localhost IDENTIFIED BY '<myprojectuserpassword>'; `
-* `GRANT ALL PRIVILEGES ON skylab.* TO <myprojectuser>@localhost; `
-* `FLUSH PRIVILEGES; `
-* `exit `
 
-Source: [How to use MySQL with Django in Ubuntu 14.04](https://www.digitalocean.com/community/tutorials/how-to-use-mysql-or-mariadb-with-your-django-application-on-ubuntu-14-04)
+
 
 ###Install Django and other dependencies via pip 
-* `pip install django django-crispy-forms django-allauth django-sendfile djangoajax django-multiupload spur requests[security]`
+* `pip install mysqlclient django django-crispy-forms django-allauth django-sendfile djangoajax django-multiupload spur requests[security]`
 
 ###Migrate the Database
 * `cd SkyLab/mysite`
