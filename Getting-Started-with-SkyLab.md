@@ -58,7 +58,7 @@ Source: [How to Install Python 2.7.12 on Ubuntu & LinuxMint ](http://tecadmin.ne
 * `pip install mysqlclient`
 
 ### Create database user ()
-* `mysql -u<username> root -p<password> `
+* `mysql -u<root_username> -p<root_password> `
 * `CREATE DATABASE skylab CHARACTER SET UTF8; `
 * `CREATE USER <myprojectuser>@localhost IDENTIFIED BY '<myprojectuserpassword>'; `
 * `GRANT ALL PRIVILEGES ON skylab.* TO <myprojectuser>@localhost; `
