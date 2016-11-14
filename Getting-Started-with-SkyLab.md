@@ -24,9 +24,6 @@
 * `git clone https://github.com/vincentpaul12/SkyLab.git`
 
 
-
-
-
 ##Install prerequisites
 * `sudo apt-get install python-pip python-dev libssl-dev libffi-dev`
 
@@ -55,11 +52,10 @@ Source: [How to Install Python 2.7.12 on Ubuntu & LinuxMint ](http://tecadmin.ne
 * `source virtenv/bin/activate`
 
 
-* `pip install mysqlclient`
-
 ## Install MariaDB 
-* `sudo apt-get install  mariadb-server libmariadbclient-dev `
+* `sudo apt-get install  mariadb-server libmariadbclient-dev`
 * `sudo mysql_secure_installation `
+* `pip install mysqlclient`
 
 ### Create database user ()
 * `mysql -u<username> root -p<password> `
