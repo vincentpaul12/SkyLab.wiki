@@ -1,4 +1,6 @@
-#Tested to run on: Linux Mint 17.3 (Ubuntu 14.04 base), Linux Mint 18 (Ubuntu 16.04 base), Python 2.7.6+
+#Tested on: 
+
+Linux Mint 17.3 (Ubuntu 14.04 base), Linux Mint 18 (Ubuntu 16.04 base), Python 2.7.6+
 
 ## If you are using vcluster account on P2C
 * Start instance with snapshot (skylab-14.04.working-7/11) (not latest, to update soon)
