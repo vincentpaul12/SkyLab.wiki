@@ -28,7 +28,8 @@
 * `sudo apt-get install python-pip python-dev libssl-dev libffi-dev`
 
 ## Install MariaDB 
-* `sudo apt-get install mariadb-server libmariadbclient-dev`
+* (For 14.04)`sudo apt-get install mariadb-server libmariadbclient-dev`
+* (For 16.04) `sudo apt-get install mariadb-server mariadb-client`
 * `sudo mysql_secure_installation `
 
 
