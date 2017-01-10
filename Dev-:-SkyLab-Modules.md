@@ -1,7 +1,7 @@
 
 
 #Directory
-*Each tool has a directory(module) named after it (this must be the same name used in p2c-tools activate)*
+*Each tool has a directory(module) named after it (this must be the same name used in p2c-tools activate => p2ctool_name)*
 *It contains*
 + `__init__.py`
 + `install.py`
@@ -17,9 +17,9 @@ A toolset has a set of tools, a tool has a parent toolset.
 
 ## `forms.py`
 
-*Contains form classes for submitting tasks for tools*  
+ *Contains form classes for submitting tasks for tools*  
 
-*Class name convention: `<tool_simple_name_with_first_letter_capitalized>Form`*  
+ *Class name convention: `<tool_simple_name_with_first_letter_capitalized>Form`*  
   
 Example:  
 display name: "AutoGrid4"  
@@ -33,10 +33,42 @@ NOTE: This convention on naming form classes is not required because some tools 
 ## `executables.py`  
 *Contains classes extending abstract class `P2CToolsGeneric` which contains abstract methods than need to be implemented*  
 
+`P2CToolsGeneric` contains these functions:  
+1. `__init__(self, **kwargs)`  
+*Initializes values for these variables:*  
+- self.shell (kwarg : 'shell')  
+This is the spur ssh connection shell. Value passed from kwarg 'shell'.  
+
+- self.task (kwarg : 'task')  
+This is an instance of the Task model class queried from the database. Value passed from kwarg 'task'.  
+
+- self.logger (kwarg : 'logger')  
+This is the `self.logger` from bootskylab module. *This log implementation needs improvement.*  
+
+- self.log_prefix (kwargs : 'log_prefix')  
+This is a string to add before each log message. e.g. "tool_name @ task_xx"
+
+-  self.remote_task_dir = `os.path.join(settings.REMOTE_BASE_DIR, self.task.task_dirname)`  
+This is the absolute path of the task directory in the remote cluster.  
+
+- self.working_dir  
+*Set to `self.remote_task_dir` by default.*  
+This is where task commands/script will be called from.  
+
+2. `handle_input_files(self, **kwargs)`  
+3. `run_commands(self, **kwargs)`  
+4. `handle_output_files(self, **kwargs)`  
+5. `run_tool(self, **kwargs)`  
+6. `test_ssh_connection(self)`  
+7. `sftp_file_transfer_callback(self, bytes_transferred, total_bytes)`  
+8. `clear_or_create_dirs(self, **kwargs)`  
+
 *Class name convention: `<tool_simple_name_with_first_letter_capitalized>Executable`*  
 Example:  
 display name: "AutoGrid4"  
 simple name: "autogrid4"  
 form class name: "Autogrid4Executable"  
+
+
 
 
