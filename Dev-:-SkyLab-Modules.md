@@ -1,7 +1,7 @@
 
 
 #Directory
-*Each tool has a directory(module) named after it (this must be the same name used in p2c-tools activate => p2ctool_name)*
+*Each tool has a directory (Python package) named after it (this must be the same name used in p2c-tools activate => p2ctool_name)*
 *It contains*
 + `__init__.py`
 + `install.py`
@@ -54,16 +54,26 @@ This is the absolute path of the task directory in the remote cluster.
 *Set to `self.remote_task_dir` by default.*  
 This is where task commands/script will be called from.  
 
-1. `handle_input_files(self, **kwargs)`  
-This transfers task input files from the SkyLab server to the remote cluster where the task execution will be done. 
-1. `run_commands(self, **kwargs)`  
-This calls commands via spur SSH shell to run tool programs/scripts as specified by the task.
-1. `handle_output_files(self, **kwargs)`  
-
-1. `run_tool(self, **kwargs)`  
-1. `test_ssh_connection(self)`  
-1. `sftp_file_transfer_callback(self, bytes_transferred, total_bytes)`  
 1. `clear_or_create_dirs(self, **kwargs)`  
+This creates remote directories in the remote cluster or clears them if they are already existing.  
+1. `handle_input_files(self, **kwargs)`  (abstract method)  
+This transfers task input files from the SkyLab server to the remote cluster where the task execution will be done. 
+1. `run_commands(self, **kwargs)`  (abstract method)  
+This calls commands via spur SSH shell to run tool programs/scripts as specified by the task.
+1. `handle_output_files(self, **kwargs)`  (abstract method)  
+This retrieves output files produced after task execution. The developer can implement his own.  
+In the current version of SkyLab, output files are either zipped or transferred as is to the server the, associated as instances of SkyLabFile database model.
+1. `run_tool(self, **kwargs)`  (abstract method)  
+This serves as a main function. The generic flow of functions calls contains:  
+`self.clear_or_create_dirs(task_remote_subdirs=task_remote_subdirs)`  
+`self.handle_input_files()`  
+`self.run_commands()`  
+`self.handle_output_files()`   
+1. `test_ssh_connection(self)`
+Checks if the ssh connection is still alive via `send_ignore` function of Paramiko Transport class.  
+1. `sftp_file_transfer_callback(self, bytes_transferred, total_bytes)`  
+A callback function for ssh file upload/download printing bytes transferred.  
+
 
 *Class name convention: `<tool_simple_name_with_first_letter_capitalized>Executable`*  
 Example:  
