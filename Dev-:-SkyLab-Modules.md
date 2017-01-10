@@ -34,34 +34,36 @@ NOTE: This convention on naming form classes is not required because some tools 
 *Contains classes extending abstract class `P2CToolsGeneric` which contains abstract methods than need to be implemented*  
 
 `P2CToolsGeneric` contains these functions:  
+
+
+
+
 1. `__init__(self, **kwargs)`  
 *Initializes values for these variables:*  
-- self.shell (kwarg : 'shell')  
+    - self.shell (kwarg : 'shell')  
 This is the spur ssh connection shell. Value passed from kwarg 'shell'.  
-
-- self.task (kwarg : 'task')  
+    - self.task (kwarg : 'task')  
 This is an instance of the Task model class queried from the database. Value passed from kwarg 'task'.  
-
-- self.logger (kwarg : 'logger')  
+    - self.logger (kwarg : 'logger')  
 This is the `self.logger` from bootskylab module. *This log implementation needs improvement.*  
-
-- self.log_prefix (kwargs : 'log_prefix')  
+    - self.log_prefix (kwargs : 'log_prefix')  
 This is a string to add before each log message. e.g. "tool_name @ task_xx"
-
--  self.remote_task_dir = `os.path.join(settings.REMOTE_BASE_DIR, self.task.task_dirname)`  
+    -  self.remote_task_dir = `os.path.join(settings.REMOTE_BASE_DIR, self.task.task_dirname)`  
 This is the absolute path of the task directory in the remote cluster.  
-
-- self.working_dir  
+    - self.working_dir  
 *Set to `self.remote_task_dir` by default.*  
 This is where task commands/script will be called from.  
 
-2. `handle_input_files(self, **kwargs)`  
-3. `run_commands(self, **kwargs)`  
-4. `handle_output_files(self, **kwargs)`  
-5. `run_tool(self, **kwargs)`  
-6. `test_ssh_connection(self)`  
-7. `sftp_file_transfer_callback(self, bytes_transferred, total_bytes)`  
-8. `clear_or_create_dirs(self, **kwargs)`  
+1. `handle_input_files(self, **kwargs)`  
+This transfers task input files from the SkyLab server to the remote cluster where the task execution will be done. 
+1. `run_commands(self, **kwargs)`  
+This calls commands via spur SSH shell to run tool programs/scripts as specified by the task.
+1. `handle_output_files(self, **kwargs)`  
+
+1. `run_tool(self, **kwargs)`  
+1. `test_ssh_connection(self)`  
+1. `sftp_file_transfer_callback(self, bytes_transferred, total_bytes)`  
+1. `clear_or_create_dirs(self, **kwargs)`  
 
 *Class name convention: `<tool_simple_name_with_first_letter_capitalized>Executable`*  
 Example:  
