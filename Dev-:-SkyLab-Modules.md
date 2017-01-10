@@ -1,29 +1,42 @@
-##Design
 
-###Directory
+
+#Directory
 *Each tool has a directory(module) named after it (this must be the same name used in p2c-tools activate)*
 *It contains*
 + `__init__.py`
++ `install.py`
 + `forms.py`
 + `executables.py`
 + `views.py`
 
-###Files
-+ `forms.py`
+#Files
+## `install.py`  
+*Contains the `insert_to_db` function*  
+This function inserts a toolset and all its subtoools to the database, and associates them in a toolset-tool relationship.  
+A toolset has a set of tools, a tool has a parent toolset.
 
-*Contains Formviews for using tool executables*
+## `forms.py`
 
-*Class name convention: `<function>_<executable_name>_form`*
+*Contains form classes for submitting tasks for tools*  
 
-Example: `use_gamess_form`
+*Class name convention: `<tool_simple_name_with_first_letter_capitalized>Form`*  
+  
+Example:  
+display name: "AutoGrid4"  
+simple name: "autogrid4"  
+form class name: "Autogrid4Form"  
+
+NOTE: This convention on naming form classes is not required because some tools require more than a single form.  
 
 
 
-+ `executables.py`
+## `executables.py`  
+*Contains classes extending abstract class `P2CToolsGeneric` which contains abstract methods than need to be implemented*  
 
-*Contains classes extending abstract class `P2CToolsGeneric`*
+*Class name convention: `<tool_simple_name_with_first_letter_capitalized>Executable`*  
+Example:  
+display name: "AutoGrid4"  
+simple name: "autogrid4"  
+form class name: "Autogrid4Executable"  
 
-*Class name convention: '`<executable_name>_executable`* (required)
-
-Example: `gamess_executable`
 
